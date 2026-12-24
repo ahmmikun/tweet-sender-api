@@ -69,3 +69,7 @@ Feel free to contribute to this project by creating issues or submitting pull re
 
 This project is licensed under the MIT License.
 
+
+## Secure API usage
+
+Configure the provider credentials, a randomly generated ADMIN_TOKEN (32 bytes or more), and an exact registered CALLBACK_URL through the deployment environment or an ignored .env.local. The old .env is not read. The login endpoint requires an Authorization: Bearer <ADMIN_TOKEN> header, and redirects to the provider. Complete the resulting authorization in a trusted browser. The callback is one-time and expires after ten minutes. Use POST /tweets with the same authorization header and a JSON body with a text field. GET does not publish tweets. This is a single-operator API, not a multi-user OAuth service. Reauthenticate after restarting. Do not put the admin token in query strings or logs.
